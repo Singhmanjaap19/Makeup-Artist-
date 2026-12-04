@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --color-silk: #FAF6F2;
+  --color-champagne: #F3E9E2;
+  --color-blush: #E8D5CB;
+  --color-espresso: #1B1412;
+  --color-obsidian: #120D0C;
+  --color-cocoa: #6B5B55;
+  --color-rosegold: #C5937A;
+  --color-bronze: #A87158;
+  --color-plum: #5E2B35;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F2;
+    color: #1B1412;
+  }
+
+  body {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    background-color: #FAF6F2;
+    color: #1B1412;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(197, 147, 122, 0.3);
+    color: #1B1412;
+  }
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4B5A5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5937A;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 0.85s ease forwards;
+}
