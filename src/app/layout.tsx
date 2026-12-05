@@ -18,9 +18,12 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Atelier Vance | Aria Vance — Luxury Bridal & Editorial Makeup Artistry",
+  title: "Komal Kaur — Luxury Bridal & Editorial Makeup Artistry",
   description:
-    "Bespoke bridal couture, red carpet glam, and high-fashion editorial makeup artistry by Aria Vance in SoHo, New York & worldwide.",
+    "Bespoke bridal couture, red carpet glam, and high-fashion editorial makeup artistry by Komal Kaur.",
+  icons: {
+    icon: "/logo.svg",
+  },
 };
 
 export default function RootLayout({

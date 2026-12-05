@@ -13,7 +13,7 @@ import {
   MessageCircle,
   AlertCircle,
 } from "lucide-react";
-import { SERVICE_PACKAGES } from "@/data/studio";
+import { STUDIO_INFO, SERVICE_PACKAGES } from "@/data/studio";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -151,8 +151,28 @@ export default function BookingModal({
                     Reserve Your Appointment
                   </h3>
                   <p className="text-sm text-cocoa">
-                    Send your event details directly to the studio. We respond
-                    within 24 hours with availability.
+                    Send your event details directly to Komal Kaur. Queries are
+                    directed to{" "}
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                        STUDIO_INFO.email
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-espresso font-medium underline decoration-rosegold/60 underline-offset-2 hover:text-plum"
+                    >
+                      {STUDIO_INFO.email}
+                    </a>{" "}
+                    &amp;{" "}
+                    <a
+                      href={`https://wa.me/${STUDIO_INFO.whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-espresso font-medium underline decoration-rosegold/60 underline-offset-2 hover:text-plum"
+                    >
+                      {STUDIO_INFO.phone}
+                    </a>
+                    .
                   </p>
                 </div>
 
@@ -203,7 +223,7 @@ export default function BookingModal({
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+1 (212) 555-0148"
+                        placeholder="+1 (437) 313-1400"
                         className="w-full rounded-xl border border-espresso/15 bg-white/80 px-4 py-3 text-sm text-espresso placeholder:text-cocoa/45 focus:border-rosegold focus:outline-none"
                       />
                     </div>
@@ -329,8 +349,8 @@ export default function BookingModal({
                       {date}
                     </span>{" "}
                     {result.deliveryMode === "saved_local"
-                      ? "has been recorded in the studio log. Configure SMTP or Resend in .env.local for automatic email delivery, or send directly below:"
-                      : "has been emailed directly to Aria Vance's studio concierge."}
+                      ? `has been saved. Send your query details directly via WhatsApp (${STUDIO_INFO.phone}) or Email (${STUDIO_INFO.email}) below:`
+                      : `has been emailed directly to ${STUDIO_INFO.email}.`}
                   </p>
                 </div>
 
@@ -342,7 +362,7 @@ export default function BookingModal({
                     className="inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-3 text-xs uppercase tracking-[0.16em] text-silk hover:bg-plum transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-rosegold" />
-                    <span>WhatsApp (+91 93066 95594)</span>
+                    <span>WhatsApp ({STUDIO_INFO.phone})</span>
                   </a>
                   <a
                     href={result.gmailUrl}
@@ -351,7 +371,7 @@ export default function BookingModal({
                     className="inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-white/80 px-5 py-3 text-xs uppercase tracking-[0.16em] text-espresso hover:bg-champagne transition-colors"
                   >
                     <Mail className="h-4 w-4 text-bronze" />
-                    <span>Send via Gmail</span>
+                    <span>Gmail ({STUDIO_INFO.email})</span>
                   </a>
                   <a
                     href={result.mailtoUrl}

@@ -152,7 +152,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const referenceId = `AV-${Math.floor(1000 + Math.random() * 9000)}`;
+    const referenceId = `KK-${Math.floor(1000 + Math.random() * 9000)}`;
     const artistEmail = process.env.ARTIST_EMAIL || STUDIO_INFO.email;
     const whatsappDigits = (
       process.env.ARTIST_WHATSAPP || STUDIO_INFO.whatsappNumber

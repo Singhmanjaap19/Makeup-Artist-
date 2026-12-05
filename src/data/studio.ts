@@ -1,8 +1,8 @@
 export type PortfolioCategory =
   | "All"
+  | "Indian Bridal"
   | "Bridal Couture"
-  | "Editorial & Runway"
-  | "Red Carpet"
+  | "Hair & Styling"
   | "Soft Glam";
 
 export interface PortfolioItem {
@@ -10,12 +10,22 @@ export interface PortfolioItem {
   title: string;
   category: Exclude<PortfolioCategory, "All">;
   image: string;
+  imagePosition?: string;
+  location: string;
   year: string;
   client: string;
   skinFinish: string;
   palette: string[];
   notes: string;
   aspect?: "tall" | "standard";
+}
+
+export interface ServiceLocation {
+  id: string;
+  name: string;
+  region: string;
+  badge: string;
+  description: string;
 }
 
 export type ServiceTab = "Bridal" | "Events & Editorial" | "Masterclasses";
@@ -40,20 +50,34 @@ export interface Testimonial {
 }
 
 export const STUDIO_INFO = {
-  brand: "Atelier Vance",
-  artist: "Aria Vance",
+  brand: "Komal Kaur",
+  artist: "Komal Kaur",
   title: "Luxury Bridal & Editorial Makeup Artistry",
   tagline: "Sculpted radiance. Effortless skin. Timeless editorial beauty.",
-  location: "SoHo, New York · Available Worldwide",
-  email: "concierge@ateliervance.com",
-  phone: "+91 93066 95594",
-  whatsappNumber: "919306695594",
-  instagram: "@atelier.vance",
+  location: "Alberta · British Columbia · Available Worldwide",
+  email: "glambykomalkaur13@gmail.com",
+  phone: "+14373131400",
+  whatsappNumber: "14373131400",
+  instagram: "@glambykomalkaur",
+  instagramUrl: "https://www.instagram.com/glambykomalkaur?jplx=MWdkNWU4bWNxMXY5cw==",
+  tiktok: "@_kaurkomal_",
+  tiktokUrl: "https://www.tiktok.com/@_kaurkomal_?_r=1&_t=ZS-9Byr46VxI3i",
+  pinterest: "Pinterest",
+  pinterestUrl: "https://pin.it/yTyb7OCPt",
   hours: "Tue – Sun · By Private Appointment",
   stats: [
-    { value: "9+", label: "Years Backstage & Bridal" },
-    { value: "420+", label: "Bespoke Brides & Campaigns" },
-    { value: "18", label: "International Fashion Weeks" },
+    {
+      id: "years",
+      from: 1,
+      to: 6,
+      suffix: "+",
+      label: "Years of Experience",
+    },
+    {
+      id: "countries",
+      title: "India & Canada",
+      label: "Beauty Expertise",
+    },
   ],
 };
 
@@ -68,84 +92,176 @@ export const PRESS_MARQUEE = [
   "PAT McGRATH LABS",
 ];
 
+export const SERVICE_LOCATIONS: ServiceLocation[] = [
+  {
+    id: "british-columbia",
+    name: "British Columbia",
+    region: "Canada",
+    badge: "On-Location & Studio",
+    description:
+      "Luminous soft-glam, outdoor bridal looks, and bridal party styling across BC.",
+  },
+  {
+    id: "alberta",
+    name: "Alberta",
+    region: "Canada",
+    badge: "On-Location & Studio",
+    description:
+      "Bridal makeup, reception glam, and timeless hairstyling across Alberta.",
+  },
+  {
+    id: "india",
+    name: "India",
+    region: "Bridal & Festive",
+    badge: "Destination Bookings",
+    description:
+      "Royal Indian bridal couture, Sangeet glam, and traditional wedding artistry.",
+  },
+  {
+    id: "worldwide",
+    name: "Available Worldwide",
+    region: "International",
+    badge: "Global Travel",
+    description:
+      "Destination weddings and special occasion travel bookings around the globe.",
+  },
+];
+
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: "rose-champagne-editorial",
-    title: "Luminous Rose Champagne",
-    category: "Editorial & Runway",
-    image: "/images/hero-editorial.jpg",
+    id: "indian-bridal-crimson",
+    title: "Crimson & Gold Bridal Shimmer",
+    category: "Indian Bridal",
+    image: "/images/indian-bridal-crimson.jpg",
+    imagePosition: "object-top",
+    location: "India",
     year: "2026",
-    client: "Vogue Fall Beauty Story",
-    skinFinish: "Dewy Glass-Skin Prep",
-    palette: ["#E2B9A6", "#C5937A", "#8B4A4A", "#3A221E"],
+    client: "Royal Bridal Commission",
+    skinFinish: "Luminous Satin & Rose-Gold Foil",
+    palette: ["#EBD5C5", "#C5937A", "#9E1B32", "#2D4A3E"],
     notes:
-      "Multi-dimensional rose-gold lid wash paired with brushed editorial brows and velvet terracotta lips.",
+      "Rose-champagne metallic lid wash paired with feathered lashes, glowing complexion, and timeless crimson velvet lips.",
     aspect: "tall",
   },
   {
-    id: "pearl-veil-bridal",
-    title: "Pearl & Silk Veil Bride",
+    id: "cottage-bridal-couple",
+    title: "Countryside Veil & Bridal Glow",
     category: "Bridal Couture",
-    image: "/images/bridal-couture.jpg",
+    image: "/images/cottage-bridal-couple.jpg",
+    imagePosition: "object-[50%_75%]",
+    location: "Alberta, Canada",
     year: "2026",
-    client: "Lake Como Destination Wedding",
-    skinFinish: "Soft Pearl Luminosity",
-    palette: ["#F5E4D8", "#D9A996", "#B67C6D", "#6C453E"],
+    client: "Alberta Bridal Wedding",
+    skinFinish: "Soft Daylight Radiance",
+    palette: ["#FAF6F2", "#E8D5CB", "#C5937A", "#5C6450"],
     notes:
-      "16-hour waterproof skin preparation with diffused champagne shimmer and petal-rose satin lips.",
-    aspect: "standard",
-  },
-  {
-    id: "sculpted-copper-runway",
-    title: "Burnished Copper Chiaroscuro",
-    category: "Editorial & Runway",
-    image: "/images/editorial-runway.jpg",
-    year: "2026",
-    client: "Paris Couture Presentation",
-    skinFinish: "Satin Sculpted Radiance",
-    palette: ["#D39A72", "#9A5B40", "#5E2B35", "#241514"],
-    notes:
-      "Molten metallic bronze foil across the lids balanced by structured cheekbones and glazed plum-berry lips.",
+      "Effortless romantic bridal look with sculpted soft-glam skin and classic bridal chignon designed for outdoor portraits.",
     aspect: "tall",
   },
   {
-    id: "obsidian-velvet-gala",
-    title: "Velvet Espresso Gala",
-    category: "Red Carpet",
-    image: "/images/red-carpet-glam.jpg",
-    year: "2025",
-    client: "Lincoln Center Premiere",
-    skinFinish: "Velvet Soft-Matte",
-    palette: ["#DFB49D", "#A96E58", "#6C3E34", "#1B1412"],
-    notes:
-      "Feathered espresso smoke with razor-fine winged liner, sculpted bronze warmth, and cinnamon-rose matte lip.",
-    aspect: "standard",
-  },
-  {
-    id: "lit-from-within-glow",
-    title: "Alabaster Sunlit Skin",
+    id: "sangeet-champagne-glam",
+    title: "Sangeet Champagne & Bronze",
     category: "Soft Glam",
-    image: "/images/soft-glam-skin.jpg",
+    image: "/images/sangeet-champagne-glam.jpg",
+    imagePosition: "object-top",
+    location: "India",
     year: "2026",
-    client: "Summer Resort Campaign",
-    skinFinish: "Ultra-Hydrated Second Skin",
-    palette: ["#F4DFD0", "#DDA890", "#C5846C", "#7D5042"],
+    client: "Sangeet & Cocktail Evening",
+    skinFinish: "Glass-Skin Shimmer & Soft Matte Lip",
+    palette: ["#F3E9E2", "#C5937A", "#8B5E4B", "#4A372D"],
     notes:
-      "Zero-powder serum complexion technique with draped apricot-rose blush and glassy caramel-nude gloss.",
+      "Gilded champagne eyelids with winged liner, dewy cheekbone highlight, and soft mauve-rose lips paired with glossy waves.",
     aspect: "tall",
   },
   {
-    id: "atelier-bespoke-kit",
-    title: "The Botanical & Couture Kit",
-    category: "Bridal Couture",
-    image: "/images/artist-atelier.jpg",
+    id: "indian-bridal-velvet",
+    title: "Emerald & Berry Bridal Glow",
+    category: "Indian Bridal",
+    image: "/images/indian-bridal-velvet.jpg",
+    imagePosition: "object-top",
+    location: "India",
     year: "2026",
-    client: "Atelier Vance Studio",
-    skinFinish: "Luxury Prep & Pro Tools",
+    client: "Heritage Wedding Ceremony",
+    skinFinish: "Dewy Pearl & Berry Velvet",
+    palette: ["#F4DFD0", "#D9A996", "#8B3A4A", "#9E1B32"],
+    notes:
+      "Radiant rosy-blush complexion, defined kohl-rimmed eyes, and rich berry-mauve lip color complementing red velvet embroidery.",
+    aspect: "standard",
+  },
+  {
+    id: "lakeside-soft-glam",
+    title: "Lakeside Glow & Soft Waves",
+    category: "Soft Glam",
+    image: "/images/lakeside-soft-glam.jpg",
+    imagePosition: "object-top",
+    location: "British Columbia, Canada",
+    year: "2026",
+    client: "British Columbia Lakeside Event",
+    skinFinish: "Lit-From-Within Second Skin",
+    palette: ["#F5E4D8", "#DDA890", "#B55D4C", "#4A3228"],
+    notes:
+      "Natural sun-kissed complexion with softly defined brows, terracotta-rose satin lip, and voluminous bouncy waves.",
+    aspect: "tall",
+  },
+  {
+    id: "pearl-bridal-hair",
+    title: "Pearl-Kissed Bridal Waves",
+    category: "Hair & Styling",
+    image: "/images/pearl-bridal-hair.jpg",
+    imagePosition: "object-center",
+    location: "Alberta & BC, Canada",
+    year: "2026",
+    client: "Reception & Bridal Styling",
+    skinFinish: "Glossy Cascade & Pearl Pins",
+    palette: ["#F3E9E2", "#D39A72", "#8B5A3C", "#3A221E"],
+    notes:
+      "Romantic sculpted waves adorned with delicate hand-placed pearl pins crafted for bridal receptions and special occasions.",
+    aspect: "tall",
+  },
+  {
+    id: "reception-billiards-bride",
+    title: "Reception High Updo & Soft Glam",
+    category: "Bridal Couture",
+    image: "/images/reception-billiards-bride.jpg",
+    imagePosition: "object-bottom",
+    location: "British Columbia, Canada",
+    year: "2026",
+    client: "Evening Reception Editorial",
+    skinFinish: "Luminous Evening Satin",
+    palette: ["#FAF6F2", "#D9A996", "#8C6B53", "#241B16"],
+    notes:
+      "Statement face-framing high updo paired with soft bronze sculpting built to last from cocktail hour through late-night celebrations.",
+    aspect: "standard",
+  },
+  {
+    id: "bridal-veil-updo",
+    title: "Classic Chignon & Cathedral Veil",
+    category: "Hair & Styling",
+    image: "/images/bridal-veil-updo.jpg",
+    imagePosition: "object-top",
+    location: "Alberta, Canada",
+    year: "2026",
+    client: "Bridal Suite Prep",
+    skinFinish: "Timeless Bridal Updo & Veil Placement",
     palette: ["#FAF6F2", "#E8D5CB", "#C5937A", "#422E29"],
     notes:
-      "Every appointment begins with lymphatic facial massage, Japanese cashmere brushes, and custom-blended pigments.",
-    aspect: "standard",
+      "Structured romantic bridal updo secured for effortless sheer veil drape and all-day ceremony hold.",
+    aspect: "tall",
+  },
+  {
+    id: "bridal-party-forest",
+    title: "Woodland Bridal & Suite Glam",
+    category: "Bridal Couture",
+    image: "/images/bridal-party-forest.jpg",
+    imagePosition: "object-center",
+    location: "British Columbia, Canada",
+    year: "2026",
+    client: "Glam & Go by Komal Kaur",
+    skinFinish: "Glowing Natural Radiance",
+    palette: ["#F5E4D8", "#D9A996", "#C5937A", "#6C453E"],
+    notes:
+      "Luminous bridal makeup and harmonized soft-glam styling for the bride and bridesmaids in natural daylight.",
+    aspect: "tall",
   },
 ];
 
@@ -271,7 +387,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Aria made me look like the most luminous version of myself. Sixteen hours later—after happy tears and dancing in Lake Como—my skin still looked like silk.",
+      "Komal made me look like the most luminous version of myself. Sixteen hours later—after happy tears and dancing in Lake Como—my skin still looked like silk.",
     author: "Camille Laurent",
     role: "Bride · Lake Como",
     look: "Bespoke Bridal Couture",
@@ -279,7 +395,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t2",
     quote:
-      "Few artists understand how editorial lighting interacts with real skin texture the way Aria does. Zero heavy retouching needed on set.",
+      "Few artists understand how editorial lighting interacts with real skin texture the way Komal does. Zero heavy retouching needed on set.",
     author: "Marcus Chen",
     role: "Fashion Director · Editorial",
     look: "Campaign Art Direction",

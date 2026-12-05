@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { MoveHorizontal, Sun, Moon } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function TransformationSlider() {
   const [position, setPosition] = useState(50);
@@ -33,14 +34,16 @@ export default function TransformationSlider() {
             Interactive Studio
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl text-espresso leading-[1.06]">
-            Daylight Radiance <br />
-            <span className="italic text-plum font-light">to Evening Sculpt</span>
+            Daylight Soft Glam <br />
+            <span className="italic text-plum font-light">to Royal Bridal</span>
           </h2>
           <p className="text-sm sm:text-base text-cocoa leading-relaxed">
             Drag the rose-gold veil across the canvas to compare two signature
-            finishes: our translucent <strong className="text-espresso font-medium">Alabaster Soft Glam</strong>{" "}
-            for sunlit ceremonies versus our sculpted <strong className="text-espresso font-medium">Velvet Espresso Gala</strong>{" "}
-            for dramatic candlelit evenings.
+            finishes by <strong className="text-espresso font-medium">Komal Kaur</strong>:
+            effortless <strong className="text-espresso font-medium">Lakeside Soft Glam</strong>{" "}
+            for outdoor daytime celebrations versus opulent{" "}
+            <strong className="text-espresso font-medium">Crimson Bridal Couture</strong>{" "}
+            for grand wedding ceremonies.
           </p>
 
           <div className="grid grid-cols-2 gap-4 pt-2">
@@ -56,7 +59,7 @@ export default function TransformationSlider() {
                 </span>
               </div>
               <p className="font-serif text-lg text-espresso">
-                Lit-From-Within Dew
+                Lakeside Soft Glam
               </p>
             </button>
 
@@ -68,11 +71,11 @@ export default function TransformationSlider() {
               <div className="flex items-center gap-2 text-rosegold mb-1">
                 <Moon className="h-4 w-4" />
                 <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">
-                  Evening Look
+                  Bridal Look
                 </span>
               </div>
               <p className="font-serif text-lg text-silk">
-                Smoky Espresso Sculpt
+                Crimson Bridal Shimmer
               </p>
             </button>
           </div>
@@ -97,24 +100,24 @@ export default function TransformationSlider() {
             }}
             className="relative w-full max-w-[520px] aspect-[3/4] rounded-[28px] overflow-hidden select-none touch-none cursor-ew-resize shadow-[0_30px_70px_-20px_rgba(27,20,18,0.35)] border border-rosegold/30"
           >
-            {/* Base Layer: Evening Red Carpet Glam */}
+            {/* Base Layer: Royal Indian Bridal Shimmer */}
             <img
-              src="/images/red-carpet-glam.jpg"
-              alt="Evening Red Carpet Glam Makeup"
+              src="/images/indian-bridal-crimson.jpg"
+              alt="Royal Indian Bridal Shimmer Makeup by Komal Kaur"
               draggable={false}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
 
-            {/* Top Clipped Layer: Daylight Soft Glam */}
+            {/* Top Clipped Layer: Lakeside Soft Glam */}
             <div
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
               className="absolute inset-0"
             >
               <img
-                src="/images/soft-glam-skin.jpg"
-                alt="Daylight Soft Glam Makeup"
+                src="/images/lakeside-soft-glam.jpg"
+                alt="Lakeside Soft Glam Makeup by Komal Kaur"
                 draggable={false}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
 
@@ -123,8 +126,16 @@ export default function TransformationSlider() {
               Soft Glam
             </span>
             <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-espresso/85 backdrop-blur-md px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] text-silk font-semibold">
-              Evening Sculpt
+              Royal Bridal
             </span>
+
+            {/* Studio Logo Watermark */}
+            <div className="pointer-events-none absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-espresso/70 border border-rosegold/45 px-2.5 py-1 backdrop-blur-md shadow-lg">
+              <BrandLogo variant="dark" size="xs" />
+              <span className="text-[9px] uppercase tracking-[0.22em] text-silk font-medium pr-1">
+                Komal Kaur
+              </span>
+            </div>
 
             {/* Vertical Divider & Handle */}
             <div

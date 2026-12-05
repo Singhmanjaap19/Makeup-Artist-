@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PROCESS_STEPS, STUDIO_INFO } from "@/data/studio";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function AboutAtelier() {
   return (
@@ -19,14 +20,20 @@ export default function AboutAtelier() {
             <div className="relative rounded-[28px] overflow-hidden aspect-[4/3] shadow-[0_26px_60px_-20px_rgba(27,20,18,0.3)] border border-rosegold/25">
               <img
                 src="/images/artist-atelier.jpg"
-                alt="Atelier Vance luxury makeup brushes, serums, and bespoke palettes"
+                alt="Komal Kaur luxury makeup brushes, serums, and bespoke palettes"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-espresso/30 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2 rounded-full bg-espresso/70 border border-rosegold/45 px-2.5 py-1 backdrop-blur-md shadow-lg">
+                <BrandLogo variant="dark" size="xs" />
+                <span className="text-[9px] uppercase tracking-[0.22em] text-silk font-medium pr-1">
+                  Komal Kaur
+                </span>
+              </div>
             </div>
             <div className="hidden sm:block absolute -bottom-6 -right-6 rounded-2xl bg-espresso text-silk px-6 py-4 shadow-xl border border-rosegold/30">
               <p className="text-[10px] uppercase tracking-[0.24em] text-rosegold">
-                The SoHo Studio
+                Private Studio
               </p>
               <p className="font-serif text-xl italic mt-0.5">
                 {STUDIO_INFO.hours}
@@ -48,8 +55,9 @@ export default function AboutAtelier() {
               Skin First, <span className="italic text-plum font-light">Always.</span>
             </h2>
             <p className="text-base text-cocoa leading-relaxed">
-              Trained backstage across Milan and Paris before establishing her
-              private SoHo sanctuary, <span className="text-espresso font-medium">{STUDIO_INFO.artist}</span>{" "}
+              Known for luminous bridal and event artistry across Alberta,
+              British Columbia, and India,{" "}
+              <span className="text-espresso font-medium">{STUDIO_INFO.artist}</span>{" "}
               treats makeup as luminous architecture—never a mask.
             </p>
             <p className="text-base text-cocoa leading-relaxed">

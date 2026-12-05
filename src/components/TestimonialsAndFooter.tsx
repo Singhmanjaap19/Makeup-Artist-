@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Quote,
-  Camera,
   Mail,
   MapPin,
   Phone,
@@ -14,6 +13,12 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { TESTIMONIALS, STUDIO_INFO } from "@/data/studio";
+import BrandLogo from "@/components/BrandLogo";
+import {
+  InstagramIcon,
+  TikTokIcon,
+  PinterestIcon,
+} from "@/components/SocialIcons";
 
 interface TestimonialsAndFooterProps {
   onOpenBooking: (presetService?: string) => void;
@@ -132,7 +137,7 @@ export default function TestimonialsAndFooter({
               </h2>
               <p className="text-sm sm:text-base text-champagne/75">
                 Now accepting 2026–2027 bridal commissions, editorial campaigns,
-                and private studio lessons in New York and worldwide.
+                and private studio lessons in Alberta, British Columbia, and worldwide.
               </p>
             </div>
             <button
@@ -147,9 +152,12 @@ export default function TestimonialsAndFooter({
           {/* Footer Columns */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             <div className="md:col-span-5 space-y-4">
-              <p className="font-serif text-3xl tracking-[0.14em] uppercase text-silk">
-                {STUDIO_INFO.brand}
-              </p>
+              <div className="flex items-center gap-3.5">
+                <BrandLogo variant="light" size="md" />
+                <p className="font-serif text-3xl tracking-[0.14em] uppercase text-silk">
+                  {STUDIO_INFO.brand}
+                </p>
+              </div>
               <p className="text-sm text-champagne/65 max-w-sm leading-relaxed">
                 {STUDIO_INFO.tagline}
               </p>
@@ -192,10 +200,33 @@ export default function TestimonialsAndFooter({
                 <Mail className="h-4 w-4 text-rosegold shrink-0" />
                 {STUDIO_INFO.email}
               </a>
-              <p className="flex items-center gap-2.5">
-                <Camera className="h-4 w-4 text-rosegold shrink-0" />
-                {STUDIO_INFO.instagram}
-              </p>
+              <a
+                href={STUDIO_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-rosegold transition-colors"
+              >
+                <InstagramIcon className="h-4 w-4 text-rosegold shrink-0" />
+                <span>{STUDIO_INFO.instagram}</span>
+              </a>
+              <a
+                href={STUDIO_INFO.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-rosegold transition-colors"
+              >
+                <TikTokIcon className="h-4 w-4 text-rosegold shrink-0" />
+                <span>TikTok ({STUDIO_INFO.tiktok})</span>
+              </a>
+              <a
+                href={STUDIO_INFO.pinterestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 hover:text-rosegold transition-colors"
+              >
+                <PinterestIcon className="h-4 w-4 text-rosegold shrink-0" />
+                <span>Pinterest Lookbook</span>
+              </a>
             </div>
 
             <div className="md:col-span-3 space-y-2.5 text-sm">
@@ -214,6 +245,9 @@ export default function TestimonialsAndFooter({
                 </a>
                 <a href="#services" className="hover:text-rosegold transition-colors">
                   Bespoke Services
+                </a>
+                <a href="#locations" className="hover:text-rosegold transition-colors">
+                  Service Locations
                 </a>
               </div>
             </div>
